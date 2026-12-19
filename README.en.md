@@ -2,7 +2,7 @@
 
 **A framework for multi-agent development and cross-verification**
 
-[中文](README.md) · [Beta release](https://github.com/Ww-Cooooo/opensqv-orchestrator/releases/tag/v0.1.0-beta.1) · [Skill](skills/opensqv-orchestrator/SKILL.md) · [MIT license](LICENSE)
+[中文](README.md) · [Beta release](https://github.com/Ww-Cooooo/opensqv-orchestrator/releases/tag/v0.1.0-beta.4) · [Skill](skills/opensqv-orchestrator/SKILL.md) · [MIT license](LICENSE)
 
 Have one AI record how the software could fail before it sees the implementation. Let the author and tester review each other's work and rerun the original counterexample against the build you intend to ship.
 
@@ -10,7 +10,19 @@ OpenSQV Orchestrator is an Agent Skill. The host or operator supplies model acce
 
 ## Install and invoke
 
-Download `opensqv-orchestrator-v0.1.0-beta.1.zip` from the release page or copy the complete [skill directory](skills/opensqv-orchestrator/). Place the extracted `opensqv-orchestrator` folder in your host's skill directory. Keep `SKILL.md`, `references/` and `scripts/` together. Reload skills or start a new session, then invoke the skill by name.
+Download `opensqv-orchestrator-v0.1.0-beta.4.zip` from the release page or copy the complete [skill directory](skills/opensqv-orchestrator/). Place the extracted `opensqv-orchestrator` folder in your host's skill directory. Keep `SKILL.md`, `references/` and `scripts/` together. Reload skills or start a new session, then invoke the skill by name.
+
+In Codex, place the skill directory under `~/.agents/skills/`. Start a new session and try:
+
+> Use $opensqv-orchestrator to set up collaboration. I have a Gemini subscription, use the web app and want to stay within my plan.
+
+The host can reuse an approved provider or connect to Gemini on a personal plan through the official Antigravity CLI. Automatic lookup only checks `PATH`. If a connection is unavailable, copy a prompt from chat to the web app and bring back its reply, or keep the work local. Installation does not scan accounts or call models.
+
+If you usually use Codex, setup asks which other AIs you can use before starting another assistant. Ask explicitly to save a preferred Gemini model and effort level for this project, change it or forget it. Preferences stay outside the repository and grant no permissions. Keep the original connection script and its checksum together.
+
+[Setup and recovery](skills/opensqv-orchestrator/references/setup.md) · [Connection checks and preferences](skills/opensqv-orchestrator/references/connection.md)
+
+Web handoffs work without Python. Optional local helpers use Python 3.10+ and the standard library. Offline tests make no model requests. A separately authorized live palette exercise checks one response. It cannot certify access isolation, the identity of a model or the quality of your project.
 
 > Use OpenSQV Orchestrator to review my palette exporter. Find a case the current tests could miss. Run it and identify the specific version you checked.
 

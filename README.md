@@ -2,7 +2,7 @@
 
 **多智能体协同开发与交叉验证框架**
 
-[English](README.en.md) · [安装测试版](https://github.com/Ww-Cooooo/opensqv-orchestrator/releases/tag/v0.1.0-beta.1) · [协作指引](skills/opensqv-orchestrator/SKILL.md) · [MIT 许可](LICENSE)
+[English](README.en.md) · [安装测试版](https://github.com/Ww-Cooooo/opensqv-orchestrator/releases/tag/v0.1.0-beta.4) · [协作指引](skills/opensqv-orchestrator/SKILL.md) · [MIT 许可](LICENSE)
 
 让一个 AI 写下它准备怎样证明程序有错，再让它看到另一个 AI 的实现。双方据此开发、交换审查，并在修复后用同样的输入复测交付版本。
 
@@ -10,7 +10,19 @@ OpenSQV Orchestrator 是一套可安装的 Agent Skill。它帮助作者组织�
 
 ## 开始使用
 
-从预发行版下载 `opensqv-orchestrator-v0.1.0-beta.1.zip`，或取本仓库的 [skills/opensqv-orchestrator](skills/opensqv-orchestrator/) 整个目录。解压后，将包含 `SKILL.md` 的 `opensqv-orchestrator` 文件夹放入宿主的技能目录。保留其中的 `references` 和 `scripts`。刷新技能或新开会话，按名称调用。
+从预发行版下载 `opensqv-orchestrator-v0.1.0-beta.4.zip`，或取本仓库的 [skills/opensqv-orchestrator](skills/opensqv-orchestrator/) 整个目录。解压后，将包含 `SKILL.md` 的 `opensqv-orchestrator` 文件夹放入宿主的技能目录。保留其中的 `references` 和 `scripts`。刷新技能或新开会话，按名称调用。
+
+**首次设置**可以在本地 Codex 里直接说：
+
+> 用 $opensqv-orchestrator 帮我配置协作。我有 Gemini 会员，平时只用网页，不想额外花钱。
+
+首次配置会先问你还能用哪些 AI，已有搭档就继续用。只有网页或直连不通时，可以从对话里复制题面，自己贴到网页，再带回答案。只想在本地做也可以。
+
+想下次继续用同一个搭档，可以说“帮我记住这个项目用反重力的 Gemini 4 Neon 中档”。只有明确要求才在仓库外保存偏好，随时可查、改、清除。保存不会授权外发。直连时保留原版脚本与校验文件，自动定位只查 `PATH`。
+
+在 Codex 中，可将技能文件夹放在 `~/.agents/skills/` 下。新会话里点名使用。安装本身不会扫描账号、发起调用或启用公约。对话和网页交接无需 Python。可选的本机工具需要 Python 3.10+。直接连接支持已核对的官方 Antigravity CLI 及个人方案的 Gemini 额度。其他厂商可使用已获准的宿主通道或网页交接。
+
+[首次使用与恢复](skills/opensqv-orchestrator/references/setup.md) · [检查、试用和清除设置](skills/opensqv-orchestrator/references/connection.md)
 
 **日常协作**可以从一个实际问题开始。
 
@@ -55,6 +67,6 @@ python -B skills/opensqv-orchestrator/scripts/review_set.py check review.json co
 python -B -m unittest discover -s tests -v
 ```
 
-首个测试版覆盖协作指引、手动交接、合成练习和文件核对。模型可用性、资源权限、隔离与运行环境由实际部署决定。
+自动测试在本地运行，不调用付费模型。另做连接试用时，需先确认授权和计费。色板练习只验证这一次的题目和回执，未验证项目代码、模型身份或访问隔离。
 
 欢迎提交能重现问题的最小合成示例，注明版本、操作、预期和实际结果。请移除项目私密数据、凭据、个人信息和原始对话。

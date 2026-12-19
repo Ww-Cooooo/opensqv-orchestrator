@@ -1,4 +1,4 @@
 interface:
   display_name: "OpenSQV Orchestrator"
-  short_description: "协调多个 AI 从需求开始分工开发、独立出题、交叉审查和复测"
-  default_prompt: "使用 $opensqv-orchestrator 组织这个项目的协作开发和交叉验证，先确认适用的约定与独立测试条件。"
+  short_description: "按可用订阅或网页交接配置多 AI 协作，独立出题、互审并复测"
+  default_prompt: "用 $opensqv-orchestrator 帮我配置这个项目的多 AI 协作，先问我能用哪些 AI 或网页，等我回答后再安排分工。"
